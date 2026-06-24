@@ -1,0 +1,9 @@
+# Copy this file to `.dev.vars` for local `wrangler dev`, and set the real values.
+# `.dev.vars` is gitignored — NEVER commit real secrets. In production these are set
+# with `npx wrangler secret put NAME` (not from this file).
+
+# The Movie Database API key (films + series) — https://www.themoviedb.org/settings/api
+TMDB_KEY=""
+
+# RAWG API key (games) — https://rawg.io/apidocs
+RAWG_KEY=""
