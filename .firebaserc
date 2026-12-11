@@ -2,6 +2,6 @@
   "projects": {
     "default": "your-firebase-project-id",
     "prod": "your-firebase-project-id",
-    "dev": "your-firebase-project-id"
+    "dev": "your-firebase-project-id-dev"
   }
 }

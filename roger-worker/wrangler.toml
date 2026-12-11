@@ -1,7 +1,3 @@
 name = "roger-worker"
 main = "index.js"
 compatibility_date = "2026-06-01"
-
-# Secrets (set via `wrangler secret put NAME`, never commit):
-#   TMDB_KEY — The Movie Database API key (films + series): https://www.themoviedb.org/settings/api
-#   RAWG_KEY — RAWG API key (games): https://rawg.io/apidocs
