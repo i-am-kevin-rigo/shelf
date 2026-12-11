@@ -44,7 +44,7 @@ your **Wishlist**, suggestions **For you**, and what you **recently finished**.
 Everything you want to play, watch, read or listen to, including titles that are only announced. It splits into **Out now**
 (in your order: use *Reorder*) and **Coming soon**, sorted by release date with a countdown ("in 48 days"). Rough dates
 ("Summer 2027", "TBA") sit where they'll most likely land. Dates come from TMDB / IGDB and update by themselves as they firm up;
-set one by hand in *Edit* and Shelf leaves it alone. **Add a list** takes a pasted column of titles (say, from a spreadsheet),
+set one by hand in *Edit* and Shelf leaves it alone. Games show how long they take (*~33 h*), so you can pick one that fits. **Add a list** takes a pasted column of titles (say, from a spreadsheet),
 finds each one and adds them all, optionally onto a list.
 
 ![Wishlist](docs/screenshots/wishlist.jpg)
@@ -63,10 +63,15 @@ and ignores accents, so `egigero` finds *Égigérő*. Press **Ctrl K** anywhere 
 ![Title page](docs/screenshots/title.jpg)
 
 - **Progress**: for series, pick the season and episode or press *Watched S2 E4*; the bar counts aired episodes, and a **New episode** badge appears when one airs.
-  Books track pages, games track hours.
+  Books track pages. Games track hours against how long players typically take (from IGDB, filled in by itself; type your own length to override it).
 - **Where to watch**: streaming, rent and buy options in Hungary (data from JustWatch via TMDB), 
 - **Diary**: every dated entry for this title. Edit or delete any of them (with undo).
 - **Lists**: put titles on your own lists, like "date night" or "comfort rewatches", then filter the library by them.
+- **In this series**: games and films that belong to a series list every entry, oldest first: yours with their status or rating,
+  the ones you haven't played or seen greyed out with a **+** to add them to your wishlist, upcoming ones with their release date.
+  Owning a remaster counts as having played the original; the same game on several consoles shows once.
+
+![In this series](docs/screenshots/series.jpg)
 
 ### For you
 
@@ -87,8 +92,11 @@ The scoring runs on your device; the source lists are cached there for 14 days.
 |---|---|
 | ![Diary](docs/screenshots/journal.jpg) | ![Stats](docs/screenshots/stats.jpg) |
 
+![Behind a stat](docs/screenshots/stats-drill.jpg)
+
 - **Diary**: every diary entry by month, with search across titles and notes.
-- **Stats**: pick a year: an activity heatmap, titles finished, average rating and how your ratings spread, busiest month, hours of film, finished by month, by type, top genres, how long things took you to finish.
+- **Stats**: pick a year: an activity heatmap, titles finished, average rating and how your ratings spread, busiest month, hours of film, finished by month, by type, top genres, how long things took you to finish. Everything is clickable: a number, a month or rating bar, a heatmap day, a type or a genre
+  opens the titles and diary entries behind it.
 - **Wrapped**: a "your year on Shelf" page with your podium, and **Save as image** makes a phone-sized picture to share.
 
 ![Wrapped](docs/screenshots/wrapped.jpg)

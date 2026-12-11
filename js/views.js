@@ -413,12 +413,11 @@ function viewWork(id) {
 function seriesSection(w) {
   const sr = seriesOf(w);
   if (!sr || sr.items.length < 2) return '';
-  const all = allWorks();
   window._ser = sr.items;
   let finished = 0;
   const tiles = sr.items.map((it, i) => {
     const ids = [it.id, ...(it.alt || [])];
-    const mine = all.find(x => x.type === it.type && x.sid && ids.includes(x.sid)) || findExisting({ ...it, sid: it.id });
+    const mine = seriesMine(it);
     const here = mine && mine.id === w.id || ids.includes(w.sid);
     if (mine && mine.status === 'done') finished++;
     const ri = releaseInfo({ year: it.year, meta: { release: it.release, releaseText: it.releaseText } });
@@ -452,7 +451,7 @@ function detailsCard(w, ri) {
     ['Type', TYPES[w.type]],
     w.creator ? [{ movie: 'Director', series: 'Created by', game: 'Studio', book: 'Author', music: 'Artist' }[w.type] || 'Creator', esc(w.creator)] : null,
     ri.soon ? ['Release', esc(ri.label)] : m.release ? ['Released', fmtDate(m.release)] : w.year ? ['Year', esc(w.year)] : null,
-    w.type === 'game' && m.len ? ['Length', `${lenTxt(m.len)}${m.lenAuto && (m.lenRush || m.lenFull) ? `<div class="muted" style="font-size:12.5px">${[m.lenRush ? `${m.lenRush} h rushed` : '', m.lenFull ? `${m.lenFull} h for 100%` : ''].filter(Boolean).join(' · ')}</div>` : ''}`] : null,
+    w.type === 'game' && m.len ? ['Length', (({ lenRush: r, lenFull: f }) => `${lenTxt(m.len)}${m.lenAuto && (r || f) ? `<div class="muted" style="font-size:12.5px">${[r ? `${r} h rushed` : '', f ? `${f} h for 100%` : ''].filter(Boolean).join(' · ')}</div>` : ''}`)(lenExtras(m))] : null,
     (w.platforms || []).length ? ['Platforms', w.platforms.map(esc).join(', ')] : null,
     m.showStatus ? ['Status', esc(m.showStatus)] : null,
     w.started ? ['Started', fmtDate(w.started)] : null,

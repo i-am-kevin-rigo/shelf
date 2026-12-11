@@ -449,9 +449,19 @@ function refreshSeries() {
 }
 function seriesItem(i) { return (window._ser || [])[i]; }
 function openSeriesItem(i) { const it = seriesItem(i); if (it) openQuickLog(null, detailedDraft(it), 'watchlist'); }
+/* The shelf title a series entry stands for. Entries carry exact source IDs (plus remasters and ports), so match on those;
+   fall back to the name only for titles not linked to that source, and then only on the exact name: the loose matching
+   search uses would make "Baldur's Gate III: The Black Hound" the same game as "Baldur's Gate III". */
+function seriesMine(it) {
+  const ids = [it.id, ...(it.alt || [])].map(String), all = allWorks();
+  const linked = x => it.type === 'game' ? /^igdb:/.test(x.sid || '') : /^\d+$/.test(String(x.sid || ''));
+  return all.find(x => x.type === it.type && x.sid && ids.includes(String(x.sid))) ||
+    all.find(x => x.type === it.type && !linked(x) && matchTitle(x.title) === matchTitle(it.title)
+      && (!x.year || !it.year || String(x.year) === String(it.year))) || null;
+}
 async function seriesAdd(i) {
   const it = seriesItem(i); if (!it) return;
-  if (findExisting({ ...it, sid: it.id })) { toast(`${it.title} is already on your shelf`); return; }
+  if (seriesMine(it)) { toast(`${it.title} is already on your shelf`); return; }
   const w = await workFromDraft(detailedDraft(it));
   w.rank = nextRank(); w.updatedAt = nowIso();
   putMany([w], []);

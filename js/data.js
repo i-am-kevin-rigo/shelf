@@ -185,6 +185,8 @@ async function startDemo() {
     S.works = new Map((d.works || []).map(w => [w.id, w]));
     S.logs = new Map((d.logs || []).map(l => [l.id, l]));
     S.demoRecCache = d.recCache || {};
+    // Series are baked into the demo too (it can't reach the Worker), stamped fresh so they never expire mid-visit.
+    Object.entries(d.seriesCache || {}).forEach(([k, v]) => { _serMem[k] = { at: nowIso(), ...v }; });
   } catch (e) { console.warn('demo library unavailable', e); }
   markReady();
 }
@@ -348,6 +350,12 @@ async function api(path, params, ms = 15000) {
 const searchVia = (type, q) => api('/search', { type, q }).then(d => d.results || []);
 const detailsVia = (type, id) => api('/details', { type, id: String(id) }, 12000);
 
+/* Rushed and 100% times from IGDB are player averages; a few joke entries can wreck them, so keep only plausible ones. */
+function lenExtras(m) {
+  const len = m.len || 0, r = m.lenRush || 0, f = m.lenFull || 0;
+  return { lenRush: r && r <= len * 0.9 && r >= len / 6 ? r : 0, lenFull: f && f >= len && f <= len * 5 ? f : 0 };
+}
+
 /* Copy details onto a work, filling blanks only (never overwrites what you typed). */
 function applyDetails(w, d, overwriteArt) {
   if (!d) return false;
@@ -364,7 +372,7 @@ function applyDetails(w, d, overwriteArt) {
   });
   // Game length (IGDB players' average): fills a blank, and keeps itself current, but a length you typed (lenAuto false) stays.
   if (d.len && (!w.meta.len || w.meta.lenAuto)) {
-    const nl = { len: d.len, lenRush: d.lenRush || 0, lenFull: d.lenFull || 0, lenAuto: true };
+    const nl = { len: d.len, ...lenExtras(d), lenAuto: true };
     if (Object.keys(nl).some(k => w.meta[k] !== nl[k])) { Object.assign(w.meta, nl); ch = true; }
   }
   // Release dates move, so the source's latest wins, unless you set the date yourself (meta.releaseManual).

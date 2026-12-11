@@ -1,7 +1,7 @@
 'use strict';
 /* Shelf · core — constants, pure helpers and small UI primitives shared by every module. */
 
-const APP_VERSION = '2.1.2';
+const APP_VERSION = '2.1.3';
 const WORKER_URL = 'https://YOUR-WORKER.YOUR-SUBDOMAIN.workers.dev';
 
 const TYPES = { movie: 'Film', series: 'Series', game: 'Game', book: 'Book', music: 'Album' };

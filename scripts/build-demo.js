@@ -109,7 +109,16 @@ async function build() {
     } catch (e) { console.warn('  no suggestions for', w.title); }
   }
 
-  const out = { app: 'shelf', version: 2, demo: true, builtAt: nowIso(), works: [...S.works.values()], logs: [...S.logs.values()], recCache };
+  // "In this series" for every game and film, so title pages show it without the network.
+  const seriesCache = {};
+  for (const w of S.works.values()) {
+    const k = app('seriesKey')(w);
+    if (!k) continue;
+    try { const d = await api('/series', { type: w.type, id: w.sid }, 20000); seriesCache[k] = { name: d.name || '', items: (d.items || []).slice(0, 40) }; }
+    catch (e) { console.warn('  no series for', w.title); }
+  }
+
+  const out = { app: 'shelf', version: 2, demo: true, builtAt: nowIso(), works: [...S.works.values()], logs: [...S.logs.values()], recCache, seriesCache };
   fs.mkdirSync(path.join(ROOT, 'demo'), { recursive: true });
   fs.writeFileSync(path.join(ROOT, 'demo', 'library.json'), JSON.stringify(out));
   console.log(`demo/library.json: ${out.works.length} titles, ${out.logs.length} diary entries, ${Object.keys(recCache).length} suggestion lists`);

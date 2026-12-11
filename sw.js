@@ -2,7 +2,7 @@
    Same-origin files: network-first (a deploy is live on the next load), cached copy when offline.
    Firebase SDK and Google Fonts: cache-first (their URLs are versioned), so Shelf opens offline.
    Everything else (Firestore, the metadata Worker, cover art) passes straight through. */
-const CACHE = 'shelf-v2.1.2';
+const CACHE = 'shelf-v2.1.3';
 const CORE = ['/', '/index.html', '/styles.css', '/manifest.webmanifest',
   '/js/core.js', '/js/data.js', '/js/recommend.js', '/js/views.js', '/js/actions.js', '/js/imports.js', '/js/main.js',
   '/favicon-32.png', '/apple-touch-icon.png', '/icon-192.png', '/icon-512.png'];

@@ -336,7 +336,10 @@ async function igdbTimeToBeat(env, gameId) {
     const t = rows && rows[0];
     if (!t || !(t.normally || t.hastily)) return {};
     const h = sec => sec ? (sec < 36000 ? Math.round(sec / 360) / 10 : Math.round(sec / 3600)) : 0;
-    return { len: h(t.normally || t.hastily), lenRush: h(t.hastily), lenFull: h(t.completely), lenVotes: t.count || 0 };
+    // Player-submitted averages: a few joke entries can wreck them (5,650 h to 100% Baldur's Gate III). Keep only plausible ones.
+    const len = h(t.normally || t.hastily), rush = h(t.hastily), full = h(t.completely);
+    return { len, lenRush: rush && rush <= len * 0.9 && rush >= len / 6 ? rush : 0,
+      lenFull: full && full >= len && full <= len * 5 ? full : 0, lenVotes: t.count || 0 };
   } catch (e) { return {}; }
 }
 

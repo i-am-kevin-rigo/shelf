@@ -37,8 +37,11 @@ const SHOTS = [
   ['quick-log', DESKTOP, '#/', `openLog(allWorks().find(w => w.title === 'The Zone of Interest').id, 'done');
      _stars.ql = 4.5; starPaint('ql'); $('ql-note').value = 'Unbearable in the quietest possible way. The sound design does all the work.';`],
   ['palette', DESKTOP, '#/library', `openPalette(); $('pal-q').value = 'the'; palDraw();`],
+  ['series', DESKTOP, '#/', `openWork(allWorks().find(w => w.title === "Baldur's Gate III").id); await sleep(1500);
+     const el = $('series-sec'); window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY - 440);`],
   ['journal', DESKTOP, '#/diary', null],
   ['stats', DESKTOP, '#/stats', null],
+  ['stats-drill', DESKTOP, '#/stats', `statsDrill('fin');`],
   ['wrapped', DESKTOP, `#/wrapped/${new Date().getFullYear()}`, null],
   ['settings', DESKTOP, '#/settings', `window.scrollTo(0, 0);`],
   ['phone-library', PHONE, '#/', null],
